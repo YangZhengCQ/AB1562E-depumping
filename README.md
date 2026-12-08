@@ -1,5 +1,27 @@
 # AB1562E De-pumping
 
+## Quick context for AI assistants
+
+This repository documents a firmware-specific EQ adjustment for Airoha AB1562E earbuds. The goal is to reduce audible pumping by leaving headroom before the A2DP limiter. On the tested firmware, keep the limiter enabled because it also applies digital volume.
+
+The [v8 EQ preset](backup/F262_v8_minus12.hex) is a 424-byte hex-encoded PEQ coefficient blob for 44.1 and 48 kHz. Its effective baseline gain is −12 dB. The ten band settings are listed below. The gain column gives individual filter gains, which combine to form the full response.
+
+| Frequency | Filter | Gain | Q or slope |
+|---|---|---:|---:|
+| 30 Hz | Low shelf | 0 dB | — |
+| 50 Hz | Low shelf | +10 dB | S = 1 |
+| 130 Hz | Peaking | −2 dB | Q = 0.7 |
+| 500 Hz | Peaking | +3 dB | Q = 1 |
+| 700 Hz | Peaking | 0 dB | — |
+| 1.3 kHz | Peaking | 0 dB | — |
+| 3.2 kHz | Peaking | +1 dB | Q = 1 |
+| 6 kHz | Peaking | −3 dB | Q = 2 |
+| 9 kHz | Peaking | 0 dB | — |
+| 16.7 kHz | Peaking | +3 dB | Q = 4 |
+
+Use the [coefficient format](#peq-coefficient-format) to interpret the blob and the [tools section](#tools) to locate the decoder and preset utilities. Check the target firmware and back up its original preset keys before writing. Read the [hearing safety guidance](#hearing-safety-warning) before changing DSP settings.
+
+
 Removing bass-induced "pumping" (the mids and highs ducking whenever the bass hits) on cheap TWS earbuds built on the **Airoha AB1562E**, by understanding the DSP signal chain and giving the EQ enough headroom, instead of fighting the limiter.
 
 This repository is a write-up of the approach and the principles behind it, plus the small Python tools that were used. It is **not** a polished product. Read the [disclaimer](#disclaimer) first.
