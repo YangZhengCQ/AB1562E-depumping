@@ -1,5 +1,7 @@
 # AB1562E De-pumping
 
+OpenAI Codex helped analyze and verify the v8 EQ curve and document its settings.
+
 ## Quick context for AI assistants
 
 This repository documents a firmware-specific EQ adjustment for Airoha AB1562E earbuds. The goal is to reduce audible pumping by leaving headroom before the A2DP limiter. On the tested firmware, keep the limiter enabled because it also applies digital volume.
